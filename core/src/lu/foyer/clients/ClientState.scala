@@ -2,9 +2,11 @@ package lu.foyer
 package clients
 
 import zio.schema.*
+import zio.schema.annotation.discriminatorName
 
 import java.time.LocalDate
 
+@discriminatorName("statusType")
 enum ClientState derives Schema:
   case Actif(
     lastName: ClientLastName,

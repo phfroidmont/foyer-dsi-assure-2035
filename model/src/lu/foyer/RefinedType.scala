@@ -16,6 +16,7 @@ trait RefinedString[New <: String] extends RefinedType[String, New]:
   )
 
 trait RefinedLocalDate[New <: LocalDate] extends RefinedType[LocalDate, New]:
+  def apply(value: LocalDate): New = assume(value)
   override def validation(value: LocalDate): Validation[String, New] =
     Validation.succeed(assume(value))
   given Schema[New] = Schema[LocalDate].transform(assume, identity)
