@@ -46,7 +46,7 @@
 
                 services = {
                   kafka.enable = true;
-                  mongodb.enable = true;
+                  # mongodb.enable = true;
                 };
 
               }

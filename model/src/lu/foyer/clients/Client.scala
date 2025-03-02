@@ -33,7 +33,6 @@ case class Client(
   address: Address)
     derives Schema
 
-// TODO validate using libphonenumber
 case class PhoneNumber(
   country: Country,
   nationalNumber: NationalNumber,

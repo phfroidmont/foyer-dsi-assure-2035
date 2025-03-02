@@ -15,8 +15,25 @@ import java.net.URI
 import java.time.LocalDate
 import java.util.UUID
 
-object App extends ZIOAppDefault:
-  val openAPI = OpenAPIGen.fromEndpoints(ClientController.endpoints)
-  val routes  = ClientController.routes ++ SwaggerUI.routes("docs" / "openapi", openAPI)
+object HttpServer:
+  def routes =
+    for
+      client <- ZIO.service[ClientController]
+      openAPI = OpenAPIGen.fromEndpoints(client.endpoints)
+    yield client.routes @@ Middleware.debug ++ SwaggerUI.routes("docs" / "openapi", openAPI)
 
-  override def run = Server.serve(routes).provide(Server.default)
+object App extends ZIOAppDefault:
+  val app =
+    for
+      routes <- HttpServer.routes
+      server <- Server.serve(routes).provide(Server.default)
+    yield server
+
+  override def run = app.provide(
+    CommandEngine.layer[ClientCommand, ClientEvent, ClientState],
+    ClientHandlers.layer,
+    ClientReducer.layer,
+    ClientEventRepositoryInMemory.layer,
+    ClientStateRepositoryInMemory.layer,
+    ClientController.layer
+  )
