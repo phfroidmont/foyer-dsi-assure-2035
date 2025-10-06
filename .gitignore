@@ -1,5 +1,7 @@
 .devenv
 .direnv
 out
+.bsp
 .bloop
 .metals
+mill.*

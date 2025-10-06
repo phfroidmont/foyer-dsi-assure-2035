@@ -2,13 +2,17 @@ package lu.foyer
 package clients
 
 import zio.schema.*
-
-import java.time.LocalDate
+import zio.schema.annotation.caseName
 import zio.schema.annotation.discriminatorName
 
+import java.time.LocalDate
+
 @discriminatorName("eventType")
-enum ClientEvent derives Schema:
-  case Created(
+sealed trait ClientEvent derives Schema
+object ClientEvent:
+
+  @caseName("created")
+  final case class Created(
     lastName: ClientLastName,
     firstName: ClientFirstName,
     birthDate: ClientBirthDate,
@@ -16,7 +20,10 @@ enum ClientEvent derives Schema:
     phoneNumber: Option[PhoneNumberInput],
     email: Option[Email],
     address: Option[Address])
-  case Updated(
+      extends ClientEvent derives Schema
+
+  @caseName("updated")
+  final case class Updated(
     lastName: Option[ClientLastName],
     firstName: Option[ClientFirstName],
     birthDate: Option[ClientBirthDate],
@@ -24,9 +31,7 @@ enum ClientEvent derives Schema:
     phoneNumber: Option[PhoneNumberInput],
     email: Option[Email],
     address: Option[Address])
-  case Disabled(reason: ClientDisabledReason)
+      extends ClientEvent derives Schema
 
-object ClientEvent:
-  given Schema[ClientEvent.Created]  = DeriveSchema.gen
-  given Schema[ClientEvent.Updated]  = DeriveSchema.gen
-  given Schema[ClientEvent.Disabled] = DeriveSchema.gen
+  @caseName("disabled")
+  final case class Disabled(reason: ClientDisabledReason) extends ClientEvent derives Schema

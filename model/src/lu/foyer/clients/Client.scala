@@ -18,20 +18,8 @@ object ClientBirthDate extends RefinedLocalDate[ClientBirthDate]
 opaque type ClientDrivingLicenseDate <: LocalDate = LocalDate
 object ClientDrivingLicenseDate extends RefinedLocalDate[ClientDrivingLicenseDate]
 
-opaque type Email <: String = String
-object Email extends NonBlankString[Email]
-
 opaque type NationalNumber <: String = String
 object NationalNumber extends NonBlankString[NationalNumber]
-
-case class Client(
-  lastName: ClientFirstName,
-  firstName: ClientLastName,
-  drivingLicenseDate: ClientDrivingLicenseDate,
-  phoneNumber: PhoneNumber,
-  email: Email,
-  address: Address)
-    derives Schema
 
 case class PhoneNumber(
   country: Country,
@@ -45,4 +33,4 @@ case class PhoneNumberInput(
     derives Schema
 
 enum ClientDisabledReason derives Schema:
-  case GDPR, Death
+  case gdpr, death

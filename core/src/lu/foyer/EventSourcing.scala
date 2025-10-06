@@ -1,8 +1,9 @@
 package lu.foyer
 
 import zio.*
-import java.util.UUID
 import zio.schema.Schema
+
+import java.util.UUID
 
 final case class Entity[T](entityId: UUID, data: T, version: Long)
 final case class Event[T](entityId: UUID, data: T, eventId: UUID)

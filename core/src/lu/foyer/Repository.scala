@@ -2,9 +2,17 @@ package lu.foyer
 
 import zio.*
 import zio.schema.*
+import zio.schema.annotation.fieldName
+
 import java.util.UUID
 
-final case class Page(number: Option[Int], size: Option[Int], totals: Option[Boolean])
+final case class Page(
+  @fieldName("page[number]")
+  number: Option[Int],
+  @fieldName("page[size]")
+  size: Option[Int],
+  @fieldName("page[totals]")
+  totals: Option[Boolean])
     derives Schema
 final case class Paged[T](items: List[T], totals: Option[Long])
 

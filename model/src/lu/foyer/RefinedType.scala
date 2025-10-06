@@ -4,6 +4,7 @@ import zio.prelude.*
 import zio.schema.Schema
 
 import java.time.LocalDate
+import java.util.UUID
 
 trait RefinedType[Base, New]:
   inline def assume(value: Base): New = value.asInstanceOf[New]
@@ -11,6 +12,15 @@ trait RefinedType[Base, New]:
 
 trait RefinedString[New <: String] extends RefinedType[String, New]:
   given Schema[New] = Schema[String].transformOrFail(
+    validation(_).toEither.left.map(_.toList.mkString(", ")),
+    Right(_)
+  )
+
+trait RefinedUUID[New <: UUID] extends RefinedType[UUID, New]:
+  def apply(value: UUID): New = assume(value)
+  override def validation(value: UUID): Validation[String, New] =
+    Validation.succeed(assume(value))
+  given Schema[New] = Schema[UUID].transformOrFail(
     validation(_).toEither.left.map(_.toList.mkString(", ")),
     Right(_)
   )
