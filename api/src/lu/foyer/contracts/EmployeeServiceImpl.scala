@@ -1,12 +1,7 @@
 package lu.foyer
 package contracts
 
-import java.util.UUID
 import zio.*
-import lu.foyer.clients.Address
-import scala.math.BigDecimal.RoundingMode
-import java.util.Currency
-import lu.foyer.clients.Country
 
 object EmployeeServiceImpl extends EmployeeService:
 

@@ -5,8 +5,6 @@ import zio.schema.*
 import zio.schema.annotation.caseName
 import zio.schema.annotation.discriminatorName
 
-import java.time.LocalDate
-
 @discriminatorName("statusType")
 sealed trait ContractState derives Schema:
   def product: ProductType
@@ -32,7 +30,7 @@ object ContractState:
     def amend(e: ContractEvent.Amended) =
       Actif(e.product, holder, e.vehicle, e.formula, e.premium)
 
-    def terminate(e: ContractEvent.Terminated) =
+    def terminate() =
       Terminated(product, holder, vehicle, formula, premium)
 
   @discriminatorName("statusType")
@@ -50,13 +48,13 @@ object ContractState:
     def amend(e: ContractEvent.Amended) =
       PendingSubscription(e.product, holder, e.vehicle, e.formula, e.premium)
 
-    def approve(e: ContractEvent.Approved) =
+    def approve() =
       Actif(product, holder, vehicle, formula, premium)
 
-    def reject(e: ContractEvent.Rejected) =
+    def reject() =
       Terminated(product, holder, vehicle, formula, premium)
 
-    def terminate(e: ContractEvent.Terminated) =
+    def terminate() =
       Terminated(product, holder, vehicle, formula, premium)
 
   final case class PendingChanges(
@@ -79,7 +77,7 @@ object ContractState:
     def amend(e: ContractEvent.Amended) =
       copy(pendingChanges = PendingChanges(e.product, e.vehicle, e.formula, e.premium))
 
-    def approve(e: ContractEvent.Approved) =
+    def approve() =
       Actif(
         pendingChanges.product,
         holder,
@@ -88,10 +86,10 @@ object ContractState:
         pendingChanges.premium
       )
 
-    def reject(e: ContractEvent.Rejected) =
+    def reject() =
       Actif(product, holder, vehicle, formula, premium)
 
-    def terminate(e: ContractEvent.Terminated) =
+    def terminate() =
       ContractState.Terminated(product, holder, vehicle, formula, premium)
 
   @caseName("terminated")

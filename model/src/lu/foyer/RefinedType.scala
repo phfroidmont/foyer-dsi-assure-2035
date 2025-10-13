@@ -1,10 +1,10 @@
 package lu.foyer
 
-import zio.prelude.*
-import zio.schema.Schema
-
 import java.time.LocalDate
 import java.util.UUID
+
+import zio.prelude.*
+import zio.schema.Schema
 
 trait RefinedType[Base, New]:
   inline def assume(value: Base): New = value.asInstanceOf[New]

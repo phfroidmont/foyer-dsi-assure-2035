@@ -1,10 +1,10 @@
 package lu.foyer
 package clients
 
-import zio.schema.*
-
 import java.time.Instant
 import java.time.LocalDate
+
+import zio.schema.*
 
 opaque type ClientLastName <: String = String
 object ClientLastName extends NonBlankString[ClientLastName]

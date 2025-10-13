@@ -1,10 +1,9 @@
 package lu.foyer
 package clients
 
-import java.util.UUID
 import zio.*
 
-class ClientStateRepositoryInMemory(clients: Ref[Map[UUID, Entity[ClientState]]])
+class ClientStateRepositoryInMemory(clients: Ref[Map[String, Entity[ClientState]]])
     extends StateRepository[ClientState]
     with InMemoryRepository[Entity[ClientState]](clients)
 

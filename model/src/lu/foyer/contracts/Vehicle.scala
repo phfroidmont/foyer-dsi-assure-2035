@@ -1,8 +1,9 @@
 package lu.foyer
 package contracts
 
-import zio.schema.*
 import java.util.Currency
+
+import zio.schema.*
 
 opaque type VehiclePlate <: String = String
 object VehiclePlate extends NonBlankString[VehiclePlate]

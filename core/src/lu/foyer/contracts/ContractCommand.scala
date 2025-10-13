@@ -3,9 +3,6 @@ package contracts
 
 import zio.schema.*
 
-import java.time.LocalDate
-import java.util.UUID
-
 enum ContractCommand derives Schema:
   case Subscribe(
     product: ProductType,

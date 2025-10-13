@@ -5,8 +5,6 @@ import zio.schema.*
 import zio.schema.annotation.caseName
 import zio.schema.annotation.discriminatorName
 
-import java.time.LocalDate
-
 @discriminatorName("eventType")
 sealed trait ContractEvent derives Schema
 object ContractEvent:

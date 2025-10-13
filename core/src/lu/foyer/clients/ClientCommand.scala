@@ -3,8 +3,6 @@ package clients
 
 import zio.schema.*
 
-import java.time.LocalDate
-
 enum ClientCommand derives Schema:
   case Create(
     lastName: ClientLastName,

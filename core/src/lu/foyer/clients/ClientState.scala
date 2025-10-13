@@ -5,8 +5,6 @@ import zio.schema.*
 import zio.schema.annotation.caseName
 import zio.schema.annotation.discriminatorName
 
-import java.time.LocalDate
-
 @discriminatorName("statusType")
 sealed trait ClientState derives Schema
 object ClientState:
@@ -32,7 +30,7 @@ object ClientState:
         e.email.orElse(email),
         e.address.orElse(address)
       )
-    def disable(e: ClientEvent.Disabled) =
+    def disable() =
       ClientState.Inactif(
         lastName,
         firstName,

@@ -1,23 +1,18 @@
 package lu.foyer
 
-import lu.foyer.clients.*
-import lu.foyer.contracts.*
 import zio.*
-import zio.Console.*
 import zio.http.*
+import zio.http.Header.AccessControlAllowOrigin
+import zio.http.Middleware.CorsConfig
+import zio.http.Middleware.cors
 import zio.http.codec.*
 import zio.http.codec.PathCodec.path
-import zio.http.endpoint.*
 import zio.http.endpoint.openapi.OpenAPIGen
 import zio.http.endpoint.openapi.SwaggerUI
-import zio.schema.*
-import zio.http.Middleware.cors
-import zio.http.Middleware.CorsConfig
-import zio.http.Header.AccessControlAllowOrigin
 
-import java.net.URI
-import java.time.LocalDate
-import java.util.UUID
+import lu.foyer.clients.*
+import lu.foyer.contracts.*
+import zio.schema.codec.JsonCodec.ExplicitConfig
 
 object HttpServer:
 
@@ -33,6 +28,11 @@ object HttpServer:
       ++ SwaggerUI.routes("docs" / "openapi", openAPI)
 
 object App extends ZIOAppDefault:
+
+  override val bootstrap = CodecConfig.configLayer(
+    CodecConfig(explicitNulls = ExplicitConfig(encoding = false, decoding = false))
+  )
+
   val app =
     for
       routes <- HttpServer.routes

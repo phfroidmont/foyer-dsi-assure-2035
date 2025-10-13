@@ -2,7 +2,6 @@ package lu.foyer
 package clients
 
 import zio.*
-import java.util.UUID
 
 object ClientHandlers:
   val layer: ULayer[List[CommandHandler[ClientCommand, ClientEvent, ClientState]]] =
@@ -16,7 +15,7 @@ object ClientHandlers:
 
 object CreateHandler extends CommandHandlerCreate[ClientCommand.Create, ClientEvent.Created]:
   val name = "create"
-  def onCommand(entityId: UUID, command: ClientCommand.Create): Task[ClientEvent.Created] =
+  def onCommand(entityId: String, command: ClientCommand.Create): Task[ClientEvent.Created] =
     ZIO.succeed(
       ClientEvent.Created(
         command.lastName,
@@ -32,7 +31,7 @@ object CreateHandler extends CommandHandlerCreate[ClientCommand.Create, ClientEv
 object UpdateHandler
     extends CommandHandlerUpdate[ClientCommand.Update, ClientEvent.Updated, ClientState.Actif]:
   val name = "update"
-  def onCommand(entityId: UUID, state: ClientState.Actif, command: ClientCommand.Update)
+  def onCommand(entityId: String, state: ClientState.Actif, command: ClientCommand.Update)
     : Task[ClientEvent.Updated] =
     ZIO.succeed(
       ClientEvent.Updated(
@@ -49,6 +48,6 @@ object UpdateHandler
 object DisableHandler
     extends CommandHandlerUpdate[ClientCommand.Disable, ClientEvent.Disabled, ClientState.Actif]:
   val name = "disable"
-  def onCommand(entityId: UUID, state: ClientState.Actif, command: ClientCommand.Disable)
+  def onCommand(entityId: String, state: ClientState.Actif, command: ClientCommand.Disable)
     : Task[ClientEvent.Disabled] =
     ZIO.succeed(ClientEvent.Disabled(command.reason))

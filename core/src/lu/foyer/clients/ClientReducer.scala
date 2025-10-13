@@ -10,7 +10,7 @@ class ClientReducer() extends Reducer[ClientEvent, ClientState]:
 
   override val fromState =
     case (s: ClientState.Actif, e: ClientEvent.Updated)  => s.update(e)
-    case (s: ClientState.Actif, e: ClientEvent.Disabled) => s.disable(e)
+    case (s: ClientState.Actif, _: ClientEvent.Disabled) => s.disable()
 
 object ClientReducer:
   val layer: ULayer[Reducer[ClientEvent, ClientState]] = ZLayer.succeed(ClientReducer())
