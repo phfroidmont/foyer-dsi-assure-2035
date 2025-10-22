@@ -103,7 +103,10 @@ trait JsonApiController:
       endpoint.implement(input =>
         for
           item <- f(input)
-                    .tapErrorCause(ZIO.logErrorCause(_))
+                    .tapError {
+                      case t: Throwable    => ZIO.logErrorCause(Cause.fail(t))
+                      case _: JsonApiError => ZIO.unit
+                    }
                     .mapError {
                       case e: Throwable    => JsonApiError.InternalServerError(e.getMessage)
                       case e: JsonApiError => e

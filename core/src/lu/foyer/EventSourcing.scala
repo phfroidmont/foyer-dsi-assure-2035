@@ -34,8 +34,7 @@ trait CommandHandlerCreate[Command: Schema, Event] extends CommandHandler[Comman
 
 trait CommandHandlerUpdate[Command: Schema, Event, State]
     extends CommandHandler[Command, Event, State]:
-  def onCommand(entityId: String, state: State, command: Command)
-    : IO[JsonApiError | Throwable, Event]
+  def onCommand(entityId: String, state: State, command: Command) : IO[JsonApiError | Throwable, Event]
   val isCreate      = false
   val commandSchema = summon[Schema[Command]]
 
