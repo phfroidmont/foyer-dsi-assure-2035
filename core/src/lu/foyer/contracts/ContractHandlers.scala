@@ -29,22 +29,21 @@ class SubscribeHandler(
 
   val name = "create"
 
-  def onCommand(entityId: String, command: ContractCommand.Subscribe)
-    : Task[ContractEvent.Subscribed] =
+  override def onCommand(entityId: String, command: ContractCommand.Subscribe) =
     for
-      holder <- clientStateRepo.fetchOne(command.holder).someOrFailException
+      holder <- clientStateRepo
+                  .fetchOne(command.holder)
+                  .someOrFail(JsonApiError.NotFound(command.holder))
       residentialAddress <-
         holder.data match
-          case ClientState.Actif(_, _, _, _, _, _, Some(address)) =>
-            ZIO.succeed(address)
-          case _ =>
-            ZIO.fail(new IllegalArgumentException(s"No active holder found for ${command.holder}"))
+          case ClientState.Actif(address = Some(address)) => ZIO.succeed(address)
+          case _ => ZIO.fail(JsonApiError.NotFound(command.holder))
       premium <-
         ZIO
           .fromEither(
             premiumService.computePremium(command.formula, command.vehicle, residentialAddress)
           )
-          .mapError(new IllegalArgumentException(_))
+          .mapError(JsonApiError.InternalServerError(_))
     yield ContractEvent.Subscribed(
       command.product,
       command.holder,
@@ -52,7 +51,6 @@ class SubscribeHandler(
       command.formula,
       premium
     )
-end SubscribeHandler
 
 class AmendHandler(clientStateRepo: StateRepository[ClientState], premiumService: PremiumService)
     extends CommandHandlerUpdate[ContractCommand.Amend, ContractEvent.Amended, ContractState]:
@@ -62,12 +60,11 @@ class AmendHandler(clientStateRepo: StateRepository[ClientState], premiumService
   def onCommand(entityId: String, state: ContractState, command: ContractCommand.Amend)
     : Task[ContractEvent.Amended] =
     for
-      holder <- clientStateRepo.fetchOne(state.holder).someOrFailException
+      holder             <- clientStateRepo.fetchOne(state.holder).someOrFailException
       residentialAddress <-
         holder.data match
-          case ClientState.Actif(_, _, _, _, _, _, Some(address)) =>
-            ZIO.succeed(address)
-          case _ =>
+          case ClientState.Actif(address = Some(address)) => ZIO.succeed(address)
+          case _                                          =>
             ZIO.fail(new IllegalArgumentException(s"No active holder found for ${state.holder}"))
       premium <- ZIO
                    .fromEither(
@@ -84,7 +81,6 @@ class AmendHandler(clientStateRepo: StateRepository[ClientState], premiumService
       command.formula.getOrElse(state.formula),
       premium
     )
-end AmendHandler
 
 class ApproveHandler(employeeService: EmployeeService)
     extends CommandHandlerUpdate[
@@ -98,7 +94,7 @@ class ApproveHandler(employeeService: EmployeeService)
   def onCommand(entityId: String, state: ContractState.Pending, command: ContractCommand.Approve)
     : Task[ContractEvent.Approved] =
     for
-      user <- ZIO.succeed("") // TODO current user
+      user     <- ZIO.succeed("") // TODO current user
       employee <- ZIO
                     .fromEither(employeeService.fetchOne(user))
                     .mapError(new IllegalArgumentException(_))
@@ -116,7 +112,7 @@ class RejectHandler(employeeService: EmployeeService)
   def onCommand(entityId: String, state: ContractState.Pending, command: ContractCommand.Reject)
     : Task[ContractEvent.Rejected] =
     for
-      user <- ZIO.succeed("") // TODO current user
+      user     <- ZIO.succeed("") // TODO current user
       employee <- ZIO
                     .fromEither(employeeService.fetchOne(user))
                     .mapError(new IllegalArgumentException(_))
