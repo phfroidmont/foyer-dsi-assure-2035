@@ -4,7 +4,7 @@ package clients
 import zio.*
 
 object ClientHandlers:
-  val layer: ULayer[List[CommandHandler[ClientCommand, ClientEvent, ClientState]]] =
+  val live: ULayer[List[CommandHandler[ClientCommand, ClientEvent, ClientState]]] =
     ZLayer.succeed(
       List(
         CreateHandler,

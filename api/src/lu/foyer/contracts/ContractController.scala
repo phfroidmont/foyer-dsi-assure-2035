@@ -11,4 +11,4 @@ class ContractController(
   override val allEntities = List("clients", "contracts")
 
 object ContractController:
-  val layer = ZLayer.fromFunction(ContractController.apply)
+  val live = ZLayer.fromFunction(ContractController.apply)

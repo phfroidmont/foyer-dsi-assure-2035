@@ -50,5 +50,5 @@ object PremiumServiceImpl extends PremiumService:
         )
       )
 
-  val layer = ZLayer.succeed(PremiumServiceImpl)
+  val live = ZLayer.succeed(PremiumServiceImpl)
 end PremiumServiceImpl

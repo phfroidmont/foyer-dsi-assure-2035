@@ -92,5 +92,5 @@ class CommandEngine[Command, Event, State](
 end CommandEngine
 
 object CommandEngine:
-  def layer[Command: Tag, Event: Tag, State: Tag] =
+  def live[Command: Tag, Event: Tag, State: Tag] =
     ZLayer.fromFunction(CommandEngine[Command, Event, State](_, _, _, _))

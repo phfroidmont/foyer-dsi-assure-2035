@@ -23,4 +23,4 @@ class ContractReducer() extends Reducer[ContractEvent, ContractState]:
     case (s: ContractState.PendingAmendment, _: ContractEvent.Terminated) => s.terminate()
 
 object ContractReducer:
-  val layer: ULayer[Reducer[ContractEvent, ContractState]] = ZLayer.succeed(ContractReducer())
+  val live: ULayer[Reducer[ContractEvent, ContractState]] = ZLayer.succeed(ContractReducer())

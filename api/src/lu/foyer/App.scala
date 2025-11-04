@@ -61,19 +61,19 @@ object App extends ZIOAppDefault:
   override def run = app.provide(
     Server.default,
     JwtScalaTokenService.live,
-    CommandEngine.layer[ClientCommand, ClientEvent, ClientState],
-    CommandEngine.layer[ContractCommand, ContractEvent, ContractState],
-    ClientHandlers.layer,
-    ContractHandlers.layer,
-    ClientReducer.layer,
-    ContractReducer.layer,
-    ClientEventRepositoryInMemory.layer,
-    ContractEventRepositoryInMemory.layer,
-    ClientStateRepositoryInMemory.layer,
-    ContractStateRepositoryInMemory.layer,
-    ClientController.layer,
-    ContractController.layer,
-    PremiumServiceImpl.layer,
-    EmployeeServiceImpl.layer
+    CommandEngine.live[ClientCommand, ClientEvent, ClientState],
+    CommandEngine.live[ContractCommand, ContractEvent, ContractState],
+    ClientHandlers.live,
+    ContractHandlers.live,
+    ClientReducer.live,
+    ContractReducer.live,
+    ClientEventRepositoryInMemory.live,
+    ContractEventRepositoryInMemory.live,
+    ClientStateRepositoryInMemory.live,
+    ContractStateRepositoryInMemory.live,
+    ClientController.live,
+    ContractController.live,
+    PremiumServiceImpl.live,
+    EmployeeServiceImpl.live
   )
 end App

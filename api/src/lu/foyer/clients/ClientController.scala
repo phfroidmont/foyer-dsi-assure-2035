@@ -10,4 +10,4 @@ class ClientController(val commandEngine: CommandEngine[ClientCommand, ClientEve
   override val allEntities = List("clients", "contracts")
 
 object ClientController:
-  val layer = ZLayer.fromFunction(ClientController.apply)
+  val live = ZLayer.fromFunction(ClientController.apply)

@@ -16,4 +16,4 @@ object EmployeeServiceImpl extends EmployeeService:
       )
     else Left("Invalid Employee")
 
-  val layer = ZLayer.succeed(EmployeeServiceImpl)
+  val live = ZLayer.succeed(EmployeeServiceImpl)

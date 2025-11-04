@@ -7,7 +7,7 @@ import lu.foyer.auth.UserInfo
 import lu.foyer.clients.*
 
 object ContractHandlers:
-  val layer =
+  val live =
     ZLayer.fromFunction(
       (
         clientStateRepo: StateRepository[ClientState],
