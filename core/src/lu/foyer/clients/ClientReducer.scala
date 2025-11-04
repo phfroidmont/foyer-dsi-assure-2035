@@ -3,7 +3,7 @@ package clients
 
 import zio.*
 
-class ClientReducer() extends Reducer[ClientEvent, ClientState]:
+object ClientReducer extends Reducer[ClientEvent, ClientState]:
 
   override val fromEmpty =
     case e: ClientEvent.Created => ClientState.create(e)
@@ -12,5 +12,4 @@ class ClientReducer() extends Reducer[ClientEvent, ClientState]:
     case (s: ClientState.Actif, e: ClientEvent.Updated)  => s.update(e)
     case (s: ClientState.Actif, _: ClientEvent.Disabled) => s.disable()
 
-object ClientReducer:
-  val live: ULayer[Reducer[ClientEvent, ClientState]] = ZLayer.succeed(ClientReducer())
+  val live = ZLayer.succeed(ClientReducer)

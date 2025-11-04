@@ -3,7 +3,7 @@ package contracts
 
 import zio.*
 
-class ContractReducer() extends Reducer[ContractEvent, ContractState]:
+object ContractReducer extends Reducer[ContractEvent, ContractState]:
 
   override val fromEmpty =
     case e: ContractEvent.Subscribed => ContractState.subscribe(e)
@@ -22,5 +22,4 @@ class ContractReducer() extends Reducer[ContractEvent, ContractState]:
     case (s: ContractState.PendingAmendment, _: ContractEvent.Rejected)   => s.reject()
     case (s: ContractState.PendingAmendment, _: ContractEvent.Terminated) => s.terminate()
 
-object ContractReducer:
-  val live: ULayer[Reducer[ContractEvent, ContractState]] = ZLayer.succeed(ContractReducer())
+  val live = ZLayer.succeed(ContractReducer)
