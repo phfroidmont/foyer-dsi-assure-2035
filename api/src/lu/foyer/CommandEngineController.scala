@@ -7,6 +7,8 @@ import zio.http.codec.PathCodec.path
 import zio.http.endpoint.*
 import zio.schema.*
 
+import lu.foyer.auth.UserInfo
+
 trait CommandEngineController[Command, Event: Schema, State: Schema] extends JsonApiController:
 
   def commandEngine: CommandEngine[Command, Event, State]
@@ -36,12 +38,12 @@ trait CommandEngineController[Command, Event: Schema, State: Schema] extends Jso
 
   private def generateCreateCommand(handler: CommandHandler[Command, Event, State]) =
     given Schema[Command] = handler.commandSchema.asInstanceOf[Schema[Command]]
-    val endpoint = Endpoint(Method.POST / entityName / "commands" / handler.name)
+    val endpoint          = Endpoint(Method.POST / entityName / "commands" / handler.name)
       .in[Command]
       .jsonApiOneWithStatus[Event](Status.Created)
     val route = endpoint.implementJsonApiOneEvent(command =>
       for
-        entityId <- Random.nextUUID
+        entityId   <- Random.nextUUID
         (event, _) <- commandEngine
                         .handleCommand(command, handler.name, entityId.toString)
       yield Some(event)
@@ -50,7 +52,7 @@ trait CommandEngineController[Command, Event: Schema, State: Schema] extends Jso
 
   private def generateUpdateCommand(handler: CommandHandler[Command, Event, State]) =
     given Schema[Command] = handler.commandSchema.asInstanceOf[Schema[Command]]
-    val endpoint = Endpoint(
+    val endpoint          = Endpoint(
       Method.PUT / entityName / string("entityId") / "commands" / handler.name
     )
       .in[Command]

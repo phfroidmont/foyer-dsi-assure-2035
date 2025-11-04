@@ -8,6 +8,7 @@ import zio.schema.*
 
 import lu.foyer.JsonApiResponse.Many
 import lu.foyer.JsonApiResponse.One
+import lu.foyer.auth.UserInfo
 
 object JsonApiResponse:
 
@@ -89,7 +90,7 @@ trait JsonApiController:
     endpoint: Endpoint[PathInput, Input, JsonApiError, One[Output], AuthType.None]
   )
     def implementJsonApiOne[Env, A](
-      f: Input => ZIO[Env, JsonApiError | Throwable, Option[A]],
+      f: Input => ZIO[Env & UserInfo, JsonApiError | Throwable, Option[A]],
       getId: A => String,
       getEntity: A => Output,
       onthology: String = this.onthology,
@@ -99,7 +100,7 @@ trait JsonApiController:
         _: ProxyHeaders
       ) => None
     )(implicit trace: Trace
-    ): Route[Env & ProxyHeaders, Nothing] =
+    ): Route[Env & ProxyHeaders & UserInfo, Nothing] =
       endpoint.implement(input =>
         for
           item <- f(input)
@@ -127,7 +128,7 @@ trait JsonApiController:
     def implementJsonApiOneEntity[Env](
       f: Input => RIO[Env, Option[Entity[Output]]]
     )(implicit trace: Trace
-    ): Route[Env & ProxyHeaders, Nothing] =
+    ): Route[Env & ProxyHeaders & UserInfo, Nothing] =
       implementJsonApiOne(
         f,
         _.entityId,
@@ -140,9 +141,9 @@ trait JsonApiController:
       )
 
     def implementJsonApiOneEvent[Env](
-      f: Input => ZIO[Env, JsonApiError | Throwable, Option[Event[Output]]]
+      f: Input => ZIO[Env & UserInfo, JsonApiError | Throwable, Option[Event[Output]]]
     )(implicit trace: Trace
-    ): Route[Env & ProxyHeaders, Nothing] =
+    ): Route[Env & ProxyHeaders & UserInfo, Nothing] =
       implementJsonApiOne(
         f,
         _.eventId,

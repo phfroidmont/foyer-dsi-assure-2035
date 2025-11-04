@@ -3,6 +3,7 @@ package contracts
 
 import zio.*
 
+import lu.foyer.auth.UserInfo
 import lu.foyer.clients.*
 
 object ContractHandlers:
@@ -92,11 +93,11 @@ class ApproveHandler(employeeService: EmployeeService)
   val name = "approve"
 
   def onCommand(entityId: String, state: ContractState.Pending, command: ContractCommand.Approve)
-    : Task[ContractEvent.Approved] =
+    : RIO[UserInfo, ContractEvent.Approved] =
     for
-      user     <- ZIO.succeed("") // TODO current user
+      user     <- ZIO.service[UserInfo]
       employee <- ZIO
-                    .fromEither(employeeService.fetchOne(user))
+                    .fromEither(employeeService.fetchOne(user.subject))
                     .mapError(new IllegalArgumentException(_))
     yield ContractEvent.Approved(employee)
 
@@ -110,11 +111,11 @@ class RejectHandler(employeeService: EmployeeService)
   val name = "reject"
 
   def onCommand(entityId: String, state: ContractState.Pending, command: ContractCommand.Reject)
-    : Task[ContractEvent.Rejected] =
+    : RIO[UserInfo, ContractEvent.Rejected] =
     for
-      user     <- ZIO.succeed("") // TODO current user
+      user     <- ZIO.service[UserInfo]
       employee <- ZIO
-                    .fromEither(employeeService.fetchOne(user))
+                    .fromEither(employeeService.fetchOne(user.subject))
                     .mapError(new IllegalArgumentException(_))
     yield ContractEvent.Rejected(employee, command.comment)
 
