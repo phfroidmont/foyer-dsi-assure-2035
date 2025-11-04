@@ -126,7 +126,7 @@ class TerminateHandler()
       ContractState
     ]:
 
-  val name = "reject"
+  val name = "terminate"
 
   def onCommand(entityId: String, state: ContractState, command: ContractCommand.Terminate)
     : Task[ContractEvent.Terminated] =

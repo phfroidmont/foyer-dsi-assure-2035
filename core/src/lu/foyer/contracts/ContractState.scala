@@ -28,7 +28,14 @@ object ContractState:
       extends ContractState derives Schema:
 
     def amend(e: ContractEvent.Amended) =
-      Actif(e.product, holder, e.vehicle, e.formula, e.premium)
+      PendingAmendment(
+        product,
+        holder,
+        vehicle,
+        formula,
+        premium,
+        PendingChanges(e.product, e.vehicle, e.formula, e.premium)
+      )
 
     def terminate() =
       Terminated(product, holder, vehicle, formula, premium)
